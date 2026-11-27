@@ -1,0 +1,23 @@
+{
+  "case_id": "renewal",
+  "policy": {
+    "zones": ["A", "B"],
+    "purposes": {
+      "export": {"window": 5, "zone_limit": 1, "global_limit": 2}
+    }
+  },
+  "requests": [
+    {"request_no": "Q1", "fee": 3, "license": "L1", "purpose": "export", "scope": "A", "lease": 8},
+    {"request_no": "Q1", "fee": 3, "license": "L1", "purpose": "export", "scope": "A", "lease": 8}
+  ],
+  "events": [
+    {"id": "a1", "request": "Q1", "kind": "apply",   "lo": 0, "hi": 0},
+    {"id": "n1", "request": "Q1", "kind": "renew",   "lo": 6, "hi": 6},
+    {"id": "c1", "request": "Q1", "kind": "account", "lo": 6, "hi": 8},
+    {"id": "r1", "request": "Q1", "kind": "receipt", "lo": 6, "hi": 9}
+  ],
+  "order": [],
+  "frozen": {"times": {"a1": 0, "n1": 6}},
+  "receipts": ["r1"],
+  "focus": "r1"
+}

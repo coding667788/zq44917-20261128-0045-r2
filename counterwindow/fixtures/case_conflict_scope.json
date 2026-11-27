@@ -1,0 +1,22 @@
+{
+  "case_id": "conflict_scope",
+  "policy": {
+    "zones": ["A", "B"],
+    "purposes": {
+      "export": {"window": 5, "zone_limit": 1, "global_limit": 2}
+    }
+  },
+  "requests": [
+    {"request_no": "Q1", "fee": 3, "license": "L1", "purpose": "export", "scope": "A", "lease": 9},
+    {"request_no": "Q1", "fee": 3, "license": "L1", "purpose": "export", "scope": "B", "lease": 9}
+  ],
+  "events": [
+    {"id": "a1", "request": "Q1", "kind": "apply",   "lo": 0, "hi": 2},
+    {"id": "c1", "request": "Q1", "kind": "account", "lo": 3, "hi": 3},
+    {"id": "r1", "request": "Q1", "kind": "receipt", "lo": 3, "hi": 5}
+  ],
+  "order": [],
+  "frozen": {},
+  "receipts": ["r1"],
+  "focus": "r1"
+}

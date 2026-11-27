@@ -1,0 +1,25 @@
+{
+  "case_id": "boundary",
+  "policy": {
+    "zones": ["A", "B"],
+    "purposes": {
+      "export": {"window": 5, "zone_limit": 1, "global_limit": 2}
+    }
+  },
+  "requests": [
+    {"request_no": "Q1", "fee": 3, "license": "L1", "purpose": "export", "scope": "A", "lease": 9},
+    {"request_no": "Q2", "fee": 1, "license": "L1", "purpose": "export", "scope": "A", "lease": 9}
+  ],
+  "events": [
+    {"id": "a1", "request": "Q1", "kind": "apply",   "lo": 6, "hi": 8},
+    {"id": "c1", "request": "Q1", "kind": "account", "lo": 8, "hi": 8},
+    {"id": "r1", "request": "Q1", "kind": "receipt", "lo": 8, "hi": 9},
+    {"id": "a2", "request": "Q2", "kind": "apply",   "lo": 1, "hi": 3},
+    {"id": "c2", "request": "Q2", "kind": "account", "lo": 3, "hi": 3},
+    {"id": "r2", "request": "Q2", "kind": "receipt", "lo": 3, "hi": 4}
+  ],
+  "order": [],
+  "frozen": {"times": {"c1": 8, "c2": 3}},
+  "receipts": ["r1"],
+  "focus": "r1"
+}

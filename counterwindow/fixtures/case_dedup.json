@@ -1,0 +1,28 @@
+{
+  "case_id": "dedup",
+  "policy": {
+    "zones": ["A", "B"],
+    "purposes": {
+      "export": {"window": 5, "zone_limit": 1, "global_limit": 5}
+    }
+  },
+  "requests": [
+    {"request_no": "Q1", "fee": 1, "license": "L1", "purpose": "export", "scope": "A", "lease": 9},
+    {"request_no": "Q7", "fee": 1, "license": "L1", "purpose": "export", "scope": "A", "lease": 9}
+  ],
+  "events": [
+    {"id": "a1", "request": "Q1", "kind": "apply",   "lo": 0, "hi": 2},
+    {"id": "c1", "request": "Q1", "kind": "account", "lo": 3, "hi": 3},
+    {"id": "r1", "request": "Q1", "kind": "receipt", "lo": 3, "hi": 5},
+    {"id": "a7", "request": "Q7", "kind": "apply",   "lo": 0, "hi": 2},
+    {"id": "c7", "request": "Q7", "kind": "account", "lo": 3, "hi": 3},
+    {"id": "r7", "request": "Q7", "kind": "receipt", "lo": 3, "hi": 5}
+  ],
+  "order": [],
+  "frozen": {"times": {"c1": 3, "c7": 3}},
+  "receipts": ["r1", "r7"],
+  "focus": "r1",
+  "candidates": [
+    {"id": "kD", "type": "dedup", "primary": "Q1", "secondary": "Q7", "fee": 1}
+  ]
+}
